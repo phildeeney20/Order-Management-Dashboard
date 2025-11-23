@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Order Management Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Custom Modal -->
+    <div class="modal-div" id="actionModal">
+      <div class="modal-content-div">
+        <p id="modalMessage">Action successful!</p>
+        <button class="modal-close-button" onclick="closeModal()">OK</button>
+      </div>
+    </div>
+
+    <div class="dashboard-wrapper-div">
+      <!-- HEADER -->
+      <div class="header-div">
+        <h1>Order Management Dashboard</h1>
+        <p style="font-size: 0.9em; margin-top: 5px">Welcome, Administrator</p>
+      </div>
+
+      <!-- MAIN LAYOUT -->
+      <div class="main-layout-div">
+        <!-- SIDEBAR NAVIGATION -->
+        <div class="sidebar-div">
+          <div
+            class="sidebar-link-div"
+            onclick="showModal('Navigating to Dashboard...')"
+          >
+            <a href="#">📊 Dashboard</a>
+          </div>
+          <div
+            class="sidebar-link-div"
+            onclick="showModal('Viewing Pending Orders...')"
+          >
+            <a href="#">📦 Pending Orders</a>
+          </div>
+          <div
+            class="sidebar-link-div"
+            onclick="showModal('Viewing Shipped Orders...')"
+          >
+            <a href="#">🚚 Shipped Orders</a>
+          </div>
+          <div
+            class="sidebar-link-div"
+            onclick="showModal('Viewing Customers...')"
+          >
+            <a href="#">👤 Customers</a>
+          </div>
+          <div class="sidebar-link-div" onclick="showModal('Logging out...')">
+            <a href="#">🔑 Logout</a>
+          </div>
+        </div>
+
+        <!-- MAIN CONTENT AREA -->
+        <div class="content-area-div">
+          <!-- SUMMARY CARDS -->
+          <div class="summary-cards-grid-div">
+            <div class="summary-card-div total-orders">
+              <h3>Total Orders</h3>
+              <div class="metric-value-div">845</div>
+            </div>
+
+            <div class="summary-card-div pending">
+              <h3>Orders Pending</h3>
+              <div class="metric-value-div">42</div>
+            </div>
+
+            <div class="summary-card-div shipped">
+              <h3>Orders Shipped</h3>
+              <div class="metric-value-div">158</div>
+            </div>
+
+            <div class="summary-card-div revenue">
+              <h3>Today's Revenue</h3>
+              <div class="metric-value-div">$$5,421</div>
+            </div>
+          </div>
+          <!-- end summary-cards-grid-div -->
+
+          <!-- RECENT ORDERS SECTION -->
+          <div class="recent-orders-div">
+            <h2>Recent Order Activity</h2>
+
+            <!-- Table Header Row -->
+            <div class="table-header-div">
+              <div class="table-cell-div">Order ID</div>
+              <div class="table-cell-div">Customer</div>
+              <div class="table-cell-div">Total</div>
+              <div class="table-cell-div">Status</div>
+            </div>
+
+            <!-- Table Rows -->
+            <div class="table-row-div">
+              <div class="table-cell-div">#98765</div>
+              <div class="table-cell-div">Paa Kwesi</div>
+              <div class="table-cell-div">$$125.50</div>
+              <div class="table-cell-div">
+                <div class="status-badge-div status-shipped">Shipped</div>
+              </div>
+            </div>
+
+            <div class="table-row-div">
+              <div class="table-cell-div">#98764</div>
+              <div class="table-cell-div">Kwame Nkrumah</div>
+              <div class="table-cell-div">$$45.00</div>
+              <div class="table-cell-div">
+                <div class="status-badge-div status-pending">Pending</div>
+              </div>
+            </div>
+
+            <div class="table-row-div">
+              <div class="table-cell-div">#98763</div>
+              <div class="table-cell-div">Kofi Abah</div>
+              <div class="table-cell-div">$$320.99</div>
+              <div class="table-cell-div">
+                <div class="status-badge-div status-delivered">Delivered</div>
+              </div>
+            </div>
+
+            <div class="table-row-div">
+              <div class="table-cell-div">#98762</div>
+              <div class="table-cell-div">Akosua Mensah</div>
+              <div class="table-cell-div">$$88.25</div>
+              <div class="table-cell-div">
+                <div class="status-badge-div status-shipped">Shipped</div>
+              </div>
+            </div>
+          </div>
+          <!-- end recent-orders-div -->
+        </div>
+        <!-- end content-area-div -->
+      </div>
+      <!-- end main-layout-div -->
+
+      <!-- FOOTER -->
+      <div class="footer-div">
+        <p>Order Dashboard System &copy; 2025</p>
+      </div>
+    </div>
+    <!-- end dashboard-wrapper-div -->
+
+    <script>
+      // Simple JavaScript functions for the modal (to replace alert())
+
+      const modal = document.getElementById("actionModal");
+      const modalMessage = document.getElementById("modalMessage");
+
+      // Function to show the custom modal with a specific message
+      function showModal(message) {
+        modalMessage.textContent = message;
+        modal.style.display = "flex"; // Change display to 'flex' to show and center
+      }
+
+      // Function to hide the custom modal
+      function closeModal() {
+        modal.style.display = "none";
+      }
+
+      // Hide modal if the user clicks anywhere outside of it
+      window.onclick = function (event) {
+        if (event.target == modal) {
+          closeModal();
+        }
+      };
+    </script>
+  </body>
+</html>
